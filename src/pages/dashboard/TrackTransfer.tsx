@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 
 export function TrackTransfer() {
   return (
-    <div>
+    <div className="container mx-auto max-w-6xl px-4">
       <h1 className="mb-6 text-2xl font-bold">Track Transfer</h1>
       <Card className="max-w-md">
         <CardHeader>

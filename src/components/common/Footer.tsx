@@ -14,7 +14,7 @@ const productLinks = [
   { to: "#", label: "Remit One" },
   { to: "#", label: "Business" },
   { to: "/login", label: "Log in" },
-  { to: "/register", label: "Sign up" },
+  { to: "/signup", label: "Sign up" },
 ]
 
 const resourceLinks = [

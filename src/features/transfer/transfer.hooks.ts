@@ -3,6 +3,7 @@ import {
   fetchExchangeRate,
   simulateTransfer,
   createTransfer,
+  fetchUserTransfers,
 } from "./transfer.api"
 import type { Currency } from "./transfer.schema"
 import type { TransferFormData } from "./transfer.schema"
@@ -36,6 +37,20 @@ export function useTransferQuote(
 
 export function useCreateTransfer() {
   return useMutation({
-    mutationFn: (data: TransferFormData) => createTransfer(data),
+    mutationFn: ({
+      data,
+      userId,
+    }: {
+      data: TransferFormData
+      userId: string
+    }) => createTransfer(data, userId),
+  })
+}
+
+export function useUserTransfers(userId: string | undefined) {
+  return useQuery({
+    queryKey: ["transfers", userId],
+    queryFn: () => fetchUserTransfers(userId!),
+    enabled: !!userId,
   })
 }

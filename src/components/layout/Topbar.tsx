@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom"
-import { Handshake, ChevronDown, Globe, Menu } from "lucide-react"
+import { Handshake, ChevronDown, LogOut } from "lucide-react"
+import { useAuth } from "@/contexts/AuthContext"
+import { signOut } from "@/firebase/auth.service"
 import { CountryFlag } from "@/components/common/CountryFlag"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -20,11 +22,17 @@ import {
 const COUNTRIES = ["United States", "India", "Mexico", "Philippines", "United Kingdom"]
 const LANGUAGES = ["English", "Hindi", "Spanish"]
 
-export function Topbar() {
+interface TopbarProps {
+  mobileMenuTrigger?: React.ReactNode
+}
+
+export function Topbar({ mobileMenuTrigger }: TopbarProps) {
+  const { user } = useAuth()
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#E1DDD7] bg-white">
       <nav className="container flex min-h-[72px] items-center justify-between gap-6 px-4 py-4 md:gap-8">
         <div className="flex min-w-0 flex-1 items-center gap-6 md:gap-8">
+          {mobileMenuTrigger}
           <Sheet>
             <SheetTrigger asChild className="md:hidden">
               <button
@@ -57,7 +65,7 @@ export function Topbar() {
                     Business
                   </Link>
                 </div>
-                <DropdownMenu>
+                <DropdownMenu modal={false}>
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
@@ -70,7 +78,7 @@ export function Topbar() {
                       <ChevronDown className="size-4 opacity-70" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-[var(--radix-dropdown-menu-trigger-width)]">
+                  <DropdownMenuContent align="end" side="top" className="w-[var(--radix-dropdown-menu-trigger-width)]">
                     {COUNTRIES.map((c) => (
                       <DropdownMenuItem key={c}>
                         <span className="flex items-center gap-2">
@@ -81,7 +89,7 @@ export function Topbar() {
                     ))}
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <DropdownMenu>
+                <DropdownMenu modal={false}>
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
@@ -91,7 +99,7 @@ export function Topbar() {
                       <ChevronDown className="size-4 opacity-70" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-[var(--radix-dropdown-menu-trigger-width)]">
+                  <DropdownMenuContent align="end" side="top" className="w-[var(--radix-dropdown-menu-trigger-width)]">
                     {LANGUAGES.map((lang) => (
                       <DropdownMenuItem key={lang}>{lang}</DropdownMenuItem>
                     ))}
@@ -104,18 +112,36 @@ export function Topbar() {
                   Help
                 </Link>
                 <div className="my-2 border-t border-[#E1DDD7]" />
-                <Link
-                  to="/dashboard"
-                  className="rounded-lg px-4 py-3 text-base font-semibold text-[#2C415A] hover:bg-[#EFECE7]"
-                >
-                  Log in
-                </Link>
-                <Button
-                  asChild
-                  className="w-full rounded-full bg-[#2C415A] py-6 text-base font-semibold hover:bg-[#22354C]"
-                >
-                  <Link to="/dashboard">Sign up</Link>
-                </Button>
+                {user ? (
+                  <>
+                    <span className="px-4 py-3 text-sm text-muted-foreground truncate">
+                      {user.displayName || user.email}
+                    </span>
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => signOut()}
+                    >
+                      <LogOut className="size-4 mr-2" />
+                      Log out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      className="rounded-lg px-4 py-3 text-base font-semibold text-[#2C415A] hover:bg-[#EFECE7]"
+                    >
+                      Log in
+                    </Link>
+                    <Button
+                      asChild
+                      className="w-full rounded-full bg-[#2C415A] py-6 text-base font-semibold hover:bg-[#22354C]"
+                    >
+                      <Link to="/signup">Sign up</Link>
+                    </Button>
+                  </>
+                )}
               </nav>
             </SheetContent>
           </Sheet>
@@ -159,7 +185,7 @@ export function Topbar() {
         <div className="flex flex-shrink-0 items-center gap-1">
           <ul className="hidden items-center gap-1 sm:flex">
             <li>
-              <DropdownMenu>
+              <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
@@ -170,7 +196,7 @@ export function Topbar() {
                     <ChevronDown className="size-4 opacity-70" />
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuContent align="end" side="top" className="w-48">
                   {COUNTRIES.map((c) => (
                     <DropdownMenuItem key={c}>
                       <span className="flex items-center gap-2">
@@ -183,7 +209,7 @@ export function Topbar() {
               </DropdownMenu>
             </li>
             <li>
-              <DropdownMenu>
+              <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
@@ -195,7 +221,7 @@ export function Topbar() {
                     <ChevronDown className="size-4 opacity-70" />
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-36" role="listbox">
+                <DropdownMenuContent align="end" side="top" className="w-36" role="listbox">
                   {LANGUAGES.map((lang) => (
                     <DropdownMenuItem key={lang}>{lang}</DropdownMenuItem>
                   ))}
@@ -211,23 +237,50 @@ export function Topbar() {
               </Link>
             </li>
           </ul>
-          <ul className="hidden items-center gap-2 sm:flex">
-            <li>
-              <Link
-                to="/dashboard"
-                className="rounded-full px-4 py-2.5 text-base font-semibold text-[#2C415A] hover:bg-[#EFECE7]"
-              >
-                Log in
-              </Link>
-            </li>
-            <li>
-              <Button
-                asChild
-                className="rounded-full bg-[#2C415A] px-6 py-2.5 text-base font-semibold hover:bg-[#22354C]"
-              >
-                <Link to="/dashboard">Sign up</Link>
-              </Button>
-            </li>
+          <ul className="flex items-center gap-2">
+            {user ? (
+              <li>
+                <DropdownMenu modal={false}>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className="flex items-center gap-2 rounded-full px-4 py-2.5 text-base font-semibold text-[#2C415A] hover:bg-[#EFECE7]"
+                    >
+                      {user.displayName || user.email}
+                      <ChevronDown className="size-4" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" side="top">
+                    <DropdownMenuItem asChild>
+                      <Link to="/dashboard">Dashboard</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => signOut()}>
+                      <LogOut className="size-4 mr-2" />
+                      Log out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </li>
+            ) : (
+              <>
+                <li>
+                  <Link
+                    to="/login"
+                    className="rounded-full px-4 py-2.5 text-base font-semibold text-[#2C415A] hover:bg-[#EFECE7]"
+                  >
+                    Log in
+                  </Link>
+                </li>
+                <li>
+                  <Button
+                    asChild
+                    className="rounded-full bg-[#2C415A] px-6 py-2.5 text-base font-semibold hover:bg-[#22354C]"
+                  >
+                    <Link to="/signup">Sign up</Link>
+                  </Button>
+                </li>
+              </>
+            )}
           </ul>
         </div>
       </nav>

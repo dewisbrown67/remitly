@@ -42,6 +42,33 @@ export const COUNTRY_TO_CODE: Record<string, string> = {
   Vietnam: "vn",
 }
 
+export const ALL_COUNTRIES = Object.keys(COUNTRY_TO_CODE).sort((a, b) =>
+  a.localeCompare(b)
+)
+
+const RECENT_COUNTRIES_KEY = "remit-recent-countries"
+const RECENT_MAX = 5
+
+export function getRecentCountries(): string[] {
+  try {
+    const raw = localStorage.getItem(RECENT_COUNTRIES_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw) as unknown
+    return Array.isArray(parsed) ? parsed.slice(0, RECENT_MAX) : []
+  } catch {
+    return []
+  }
+}
+
+export function addRecentCountry(country: string): void {
+  const recent = getRecentCountries().filter((c) => c !== country)
+  recent.unshift(country)
+  localStorage.setItem(
+    RECENT_COUNTRIES_KEY,
+    JSON.stringify(recent.slice(0, RECENT_MAX))
+  )
+}
+
 export function getCountryCode(countryName: string): string {
   const code = COUNTRY_TO_CODE[countryName]
   if (code) return code

@@ -1,5 +1,8 @@
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useQueryClient } from "@tanstack/react-query"
+import { useAuth } from "@/contexts/AuthContext"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -12,6 +15,8 @@ import { useCreateTransfer, useTransferQuote } from "./transfer.hooks"
 import { cn } from "@/lib/utils"
 
 export function TransferForm() {
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
   const mutation = useCreateTransfer()
 
   const form = useForm<TransferFormData>({
@@ -30,7 +35,16 @@ export function TransferForm() {
   const quote = useTransferQuote(amount, fromCurrency, toCurrency)
 
   function onSubmit(data: TransferFormData) {
-    mutation.mutate(data)
+    if (!user) return
+    mutation.mutate(
+      { data, userId: user.uid },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["transfers", user.uid] })
+          toast.success("Transfer created successfully")
+        },
+      }
+    )
   }
 
   const selectClassName = cn(
