@@ -1,0 +1,15 @@
+---
+description: Tech stack and deployment requirements
+alwaysApply: true
+---
+
+# Tech Stack
+
+- **React** (Vite) + **TypeScript**
+- **shadcn/ui** — UI components only
+- **Firebase** — Auth + Firestore
+- **TanStack Query** — All server/async data
+- **Zod** — Schema validation
+- **React Hook Form** — All form handling
+- **TailwindCSS** — Styling
+- **Netlify** — Deployment target; config must be deployment-ready

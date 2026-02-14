@@ -1,0 +1,15 @@
+---
+description: Fintech UI design rules
+globs: "**/*.tsx,**/*.css"
+alwaysApply: false
+---
+
+# UI Rules
+
+- Clean fintech UI
+- **Theme**: White + Blue
+- **Cards**: `rounded-xl`, soft shadows
+- **Approach**: Mobile-first
+- **Animations**: None unless necessary
+- **Styles**: No inline styles; use Tailwind classes only
+- **Components**: Use shadcn/ui only for UI; do not build custom primitives

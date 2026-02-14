@@ -1,0 +1,17 @@
+---
+description: Form handling with React Hook Form and Zod
+globs: "**/*form*,**/*Form*,**/components/**/*.tsx"
+alwaysApply: false
+---
+
+# Forms
+
+Every form MUST use:
+1. **React Hook Form** — `useForm`, `Controller` where needed
+2. **Zod** — Schema validation via `zodResolver`
+
+```tsx
+// ✅ GOOD
+const schema = z.object({ email: z.string().email() });
+const form = useForm({ resolver: zodResolver(schema) });
+```

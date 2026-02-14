@@ -1,0 +1,12 @@
+---
+description: Firebase and data fetching patterns
+globs: "**/*.ts,**/**/*.tsx"
+alwaysApply: false
+---
+
+# Server Data
+
+- All server/async data MUST use **TanStack Query** (`useQuery`, `useMutation`)
+- **No direct Firebase calls** inside UI components (pages, components)
+- All Firebase logic must stay inside `/services` or `/firebase` (service layer)
+- UI components call hooks/services, never `getDoc`, `collection`, etc. directly

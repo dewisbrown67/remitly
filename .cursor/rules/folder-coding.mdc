@@ -1,0 +1,11 @@
+---
+description: File size and component rules
+alwaysApply: true
+---
+
+# Folder & Coding Rules
+
+- **Max 300 lines** per file — split if larger
+- **Components** — Must be reusable; no one-off blobs
+- **No inline styles** — Tailwind classes only
+- **shadcn/ui only** for UI — no custom primitives (buttons, inputs, modals, etc.)
