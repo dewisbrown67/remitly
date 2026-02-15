@@ -15,7 +15,8 @@ import {
   type SignupFormData,
 } from "@/features/auth/auth.schema"
 import { signUp } from "@/firebase/auth.service"
-import { Handshake, Apple } from "lucide-react"
+import { Logo } from "@/components/common/Logo"
+import { Apple } from "lucide-react"
 
 const CARD_BG = "bg-white"
 const PRIMARY_BTN = "bg-[#1e3a5f] hover:bg-[#2C415A] text-white"
@@ -46,7 +47,7 @@ function GoogleIcon() {
 function SignupLegalLinks() {
   return (
     <p className="text-center text-xs text-muted-foreground">
-      By using Remit Money, you agree to our{" "}
+      By using Remitly Money, you agree to our{" "}
       <Link to="/help" className="text-primary underline underline-offset-2 hover:no-underline">
         E-sign Disclosure and Consent Notice
       </Link>
@@ -112,9 +113,10 @@ export function SignupPage() {
         <CardHeader className="space-y-4 pb-2 text-center">
           <Link
             to="/"
-            className="mx-auto flex size-12 items-center justify-center rounded-lg bg-[#2C415A]"
+            className="mx-auto flex items-center justify-center"
+            aria-label="Remitly Money"
           >
-            <Handshake className="size-6 text-white" />
+            <Logo variant="default" type="full" size={44} />
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Create your profile

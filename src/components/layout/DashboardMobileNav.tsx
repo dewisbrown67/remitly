@@ -45,7 +45,7 @@ function NavLinkItem({
     <Link
       to={to}
       className={cn(
-        "rounded-lg px-4 py-3 text-[15px] font-semibold text-[#19293a]",
+        "rounded-lg px-4 py-3 text-base font-bold text-[#19293a]",
         isActive ? "bg-[#f3f4f7]" : "hover:bg-[#f3f4f7]",
         className
       )}
@@ -58,9 +58,10 @@ function NavLinkItem({
 interface DashboardMobileNavProps {
   onSendToCountry: (country: string) => void
   t: (key: string) => string
+  displayName?: string
 }
 
-export function DashboardMobileNav({ onSendToCountry, t }: DashboardMobileNavProps) {
+export function DashboardMobileNav({ onSendToCountry, t, displayName }: DashboardMobileNavProps) {
   const location = useLocation()
   const { openCountryModal } = useCountryModal()
   const lang = useLanguage()
@@ -70,7 +71,7 @@ export function DashboardMobileNav({ onSendToCountry, t }: DashboardMobileNavPro
       <SheetTrigger asChild>
         <button
           type="button"
-          className="flex size-10 flex-col items-center justify-center gap-1.5 rounded-md text-white hover:bg-white/10 md:hidden"
+          className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 rounded-md text-white hover:bg-white/10 md:hidden"
           aria-label="Open menu"
         >
           <span className="block h-0.5 w-5 rounded-full bg-current" />
@@ -80,12 +81,53 @@ export function DashboardMobileNav({ onSendToCountry, t }: DashboardMobileNavPro
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-[min(300px,100vw)] border-[#E1DDD7] bg-white"
+        className="w-full max-w-[min(320px,100vw)] overflow-y-auto border-[#E1DDD7] bg-white"
       >
         <SheetHeader>
           <SheetTitle className="sr-only">Menu</SheetTitle>
         </SheetHeader>
         <nav className="mt-6 flex flex-col gap-1">
+          {displayName != null && (
+            <>
+              <DropdownMenu modal={false}>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-left text-[15px] font-semibold text-[#19293a] hover:bg-[#f3f4f7]"
+                  >
+                    Hi, {displayName}!
+                    <ChevronDown className="size-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  side="right"
+                  className="z-[9999] w-[var(--radix-dropdown-menu-trigger-width)]"
+                >
+                  <DropdownMenuItem asChild>
+                    <Link to="/dashboard">{t("dashboard")}</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => openCountryModal()}>
+                    {t("sendMoney")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link to="/dashboard/track">{t("trackTransfer")}</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link to="/help" className="flex items-center gap-2">
+                      <HelpCircle className="size-4" />
+                      {t("help")}
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => signOut()}>
+                    <LogOut className="mr-2 size-4" />
+                    {t("signOut")}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <div className="my-1 border-t border-[#E1DDD7]" />
+            </>
+          )}
           {primaryNav.map(({ to, labelKey, isDropdown }) => {
             const isActive =
               location.pathname === to ||

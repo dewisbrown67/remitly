@@ -4,6 +4,8 @@ import {
   simulateTransfer,
   createTransfer,
   fetchUserTransfers,
+  fetchTransferByReference,
+  getRecentRecipientsFromTransfers,
 } from "./transfer.api"
 import type { Currency } from "./transfer.schema"
 import type { TransferFormData } from "./transfer.schema"
@@ -16,6 +18,8 @@ export function useExchangeRate(fromCurrency: Currency, toCurrency: Currency) {
     queryKey: exchangeRateKey(fromCurrency, toCurrency),
     queryFn: () => fetchExchangeRate(fromCurrency, toCurrency),
     enabled: fromCurrency !== toCurrency,
+    staleTime: 0,
+    refetchOnMount: true,
   })
 }
 
@@ -40,10 +44,20 @@ export function useCreateTransfer() {
     mutationFn: ({
       data,
       userId,
+      fullPayload,
     }: {
       data: TransferFormData
       userId: string
-    }) => createTransfer(data, userId),
+      fullPayload?: Record<string, unknown>
+    }) => createTransfer(data, userId, fullPayload),
+  })
+}
+
+export function useTransferByReference(referenceNumber: string | undefined) {
+  return useQuery({
+    queryKey: ["transfer", referenceNumber],
+    queryFn: () => fetchTransferByReference(referenceNumber!),
+    enabled: !!referenceNumber && referenceNumber.length >= 5,
   })
 }
 
@@ -53,4 +67,9 @@ export function useUserTransfers(userId: string | undefined) {
     queryFn: () => fetchUserTransfers(userId!),
     enabled: !!userId,
   })
+}
+
+export function useRecentRecipients(userId: string | undefined) {
+  const { data: transfers = [] } = useUserTransfers(userId)
+  return getRecentRecipientsFromTransfers(transfers)
 }

@@ -36,6 +36,9 @@ const translations: Record<
     sendingTo: "Sending to",
     sendMoneyBtn: "Send money",
     moreCountries: "More countries...",
+    recentContacts: "Recent contacts",
+    viewAll: "View all",
+    newContact: "New contact",
   },
   Hindi: {
     sendMoney: "पैसे भेजें",
@@ -58,6 +61,9 @@ const translations: Record<
     sendingTo: "भेज रहे हैं",
     sendMoneyBtn: "पैसे भेजें",
     moreCountries: "और देश...",
+    recentContacts: "हाल के संपर्क",
+    viewAll: "सभी देखें",
+    newContact: "नया संपर्क",
   },
   Spanish: {
     sendMoney: "Enviar dinero",
@@ -80,6 +86,9 @@ const translations: Record<
     sendingTo: "Enviando a",
     sendMoneyBtn: "Enviar dinero",
     moreCountries: "Más países...",
+    recentContacts: "Contactos recientes",
+    viewAll: "Ver todo",
+    newContact: "Nuevo contacto",
   },
 }
 

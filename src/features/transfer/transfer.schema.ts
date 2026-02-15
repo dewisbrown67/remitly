@@ -1,14 +1,14 @@
 import { z } from "zod"
 
-export const CURRENCIES = ["USD", "EUR", "GBP", "INR", "CAD", "AUD"] as const
+export const CURRENCIES = ["USD", "EUR", "GBP", "INR", "CAD", "AUD", "MXN", "PHP"] as const
 
 /** Map destination country name to currency code for display/transfer. */
 export const COUNTRY_TO_CURRENCY: Record<string, (typeof CURRENCIES)[number]> = {
   India: "INR",
   "United States": "USD",
   "United Kingdom": "GBP",
-  Mexico: "USD",
-  Philippines: "USD",
+  Mexico: "MXN",
+  Philippines: "PHP",
   Canada: "CAD",
   Australia: "AUD",
   "South Africa": "USD",
@@ -42,6 +42,19 @@ export const COUNTRY_TO_CURRENCY: Record<string, (typeof CURRENCIES)[number]> = 
   Belize: "USD",
   "Costa Rica": "USD",
 }
+
+/** Currency code to a representative country name (for flag/label). */
+export const CURRENCY_TO_COUNTRY: Record<(typeof CURRENCIES)[number], string> = {
+  USD: "United States",
+  EUR: "France",
+  GBP: "United Kingdom",
+  INR: "India",
+  CAD: "Canada",
+  AUD: "Australia",
+  MXN: "Mexico",
+  PHP: "Philippines",
+}
+
 export type Currency = (typeof CURRENCIES)[number]
 
 const currencySchema = z.enum(CURRENCIES, {

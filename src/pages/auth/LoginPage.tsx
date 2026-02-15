@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { loginSchema, type LoginFormData } from "@/features/auth/auth.schema"
 import { signIn } from "@/firebase/auth.service"
-import { Handshake } from "lucide-react"
+import { Logo } from "@/components/common/Logo"
 
 export function LoginPage() {
   const { user } = useAuth()
@@ -37,9 +37,10 @@ export function LoginPage() {
         <CardHeader className="text-center">
           <Link
             to="/"
-            className="mx-auto flex size-12 items-center justify-center rounded bg-[#2C415A]"
+            className="mx-auto flex items-center justify-center"
+            aria-label="Remitly Money"
           >
-            <Handshake className="size-6 text-white" />
+            <Logo variant="default" type="full" size={44} />
           </Link>
           <h1 className="text-xl font-bold">Log in</h1>
           <p className="text-sm text-muted-foreground">

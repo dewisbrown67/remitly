@@ -1,87 +1,35 @@
-import { Link } from "react-router-dom"
-import { Gift, PenLine } from "lucide-react"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { CountryFlag } from "@/components/common/CountryFlag"
-import { useDashboardCountry } from "@/contexts/DashboardCountryContext"
+import { ValuePropositionsSection } from "@/components/dashboard/ValuePropositionsSection"
+import { RecentContactsList } from "@/components/dashboard/RecentContactsList"
+import { ExchangeRateCard } from "@/components/dashboard/ExchangeRateCard"
 import { useLanguage } from "@/contexts/LanguageContext"
-import { COUNTRY_TO_CURRENCY } from "@/features/transfer/transfer.schema"
-
-const EXCHANGE_RATE = "90.80"
 
 export function Overview() {
-  const { country } = useDashboardCountry() ?? { country: "India" }
   const t = useLanguage()?.t ?? ((k: string) => k)
-
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-8">
-      <div className="grid gap-8 lg:grid-cols-[1fr,380px]">
-        <div className="flex flex-col gap-6">
-          <Card className="border border-[#E1DDD7] bg-white shadow-sm">
-            <CardHeader className="flex flex-row items-start gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-[#2C415A]/10">
-                <Gift className="size-6 text-[#2C415A]" />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-foreground">
-                  {t("newCustomerOffer")}
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t("newCustomerOfferDesc")}
-                </p>
-              </div>
-            </CardHeader>
-          </Card>
-          <Card className="border border-[#E1DDD7] bg-white shadow-sm">
-            <CardHeader className="flex flex-row items-start gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-[#2C415A]/30 bg-[#2C415A]/5">
-                <PenLine className="size-6 text-[#2C415A]" />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-foreground">
-                  {t("sendWorryFree")}
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t("sendWorryFreeDesc")}
-                </p>
-              </div>
-            </CardHeader>
-          </Card>
-          <Button
-            asChild
-            variant="outline"
-            className="h-11 w-full max-w-xs border-[#2C415A] text-[#2C415A] hover:bg-[#2C415A]/10 hover:text-[#2C415A] sm:w-auto"
+    <div className="flex w-full justify-center px-3 py-4 sm:px-4 sm:py-6 md:py-8">
+      <div
+        className="flex w-full max-w-[1000px] flex-col gap-6 lg:flex-row lg:gap-0"
+        id="desktop-main-content"
+      >
+        {/* Mobile: exchange card first. Desktop: stays right column */}
+        <div className="flex min-w-0 flex-1 flex-col px-2 sm:px-4 lg:order-2 lg:min-w-[400px] lg:max-w-[400px] lg:flex-[40_1_0%]">
+          <h1
+            className="mb-3 text-xl font-bold text-foreground sm:mb-4 sm:text-2xl"
+            data-testid="header-Exchange rate"
           >
-            <Link to="/dashboard/transfer">{t("getStarted")}</Link>
-          </Button>
+            {t("exchangeRate")}
+          </h1>
+          <ExchangeRateCard />
         </div>
-        <Card className="h-fit border border-[#E1DDD7] bg-white shadow-sm">
-          <CardHeader>
-            <h2 className="text-lg font-bold text-foreground">
-              {t("exchangeRate")}
-            </h2>
-            <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
-              {t("sendingTo")} {country}
-              <span className="inline-flex items-center rounded border border-[#E1DDD7] px-2 py-0.5">
-                <CountryFlag countryName={country} size="sm" />
-                <span className="ml-1 text-xs font-medium">{country}</span>
-              </span>
-            </p>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-sm text-muted-foreground">{t("exchangeRate")}</p>
-            <p className="text-2xl font-bold text-emerald-600">
-              1 USD = {EXCHANGE_RATE}{" "}
-              {COUNTRY_TO_CURRENCY[country] ?? "INR"}
-            </p>
-            <Button
-              asChild
-              className="h-11 w-full bg-[#2C415A] hover:bg-[#22354C]"
-            >
-              <Link to="/dashboard/transfer">{t("sendMoneyBtn")}</Link>
-            </Button>
-          </CardContent>
-        </Card>
+        <div className="flex min-w-0 flex-1 flex-col items-center px-2 sm:px-4 lg:order-1 lg:min-w-[400px] lg:max-w-[560px] lg:flex-[56_1_0%]">
+          <div
+            className="flex w-full max-w-[400px] flex-col gap-6 sm:gap-8 lg:gap-10"
+            data-testid="section-Value Propositions"
+          >
+            <ValuePropositionsSection />
+            <RecentContactsList />
+          </div>
+        </div>
       </div>
     </div>
   )

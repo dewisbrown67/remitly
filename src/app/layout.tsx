@@ -5,7 +5,7 @@ import { Loader } from "@/components/common/Loader"
 export function Layout() {
   return (
     <Suspense fallback={<Loader />}>
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen w-full min-w-0 overflow-x-hidden bg-background">
         <Outlet />
       </div>
     </Suspense>

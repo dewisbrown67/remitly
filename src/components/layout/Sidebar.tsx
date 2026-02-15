@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { LayoutDashboard, Send, History, Search } from "lucide-react"
+import { Logo } from "@/components/common/Logo"
 import { cn } from "@/lib/utils"
 
 const navItems = [
@@ -50,7 +51,9 @@ export function Sidebar({ open, onOpenChange }: SidebarProps) {
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent side="left" className="w-64 p-0 lg:hidden">
           <SheetHeader className="border-b p-4">
-            <SheetTitle>Remit Money</SheetTitle>
+            <SheetTitle className="flex items-center">
+              <Logo variant="default" type="full" size={32} />
+            </SheetTitle>
           </SheetHeader>
           <SidebarNav onItemClick={() => onOpenChange?.(false)} />
         </SheetContent>
